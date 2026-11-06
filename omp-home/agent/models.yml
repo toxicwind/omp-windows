@@ -1,0 +1,13 @@
+providers:
+  freeinference:
+    baseUrl: https://freeinference.org/v1
+    api: openai-completions
+    apiKey: hyi-u5H98cHTgYz_bTWcZMW0373Sl_ytJzRVCmTFSJXtJqs
+    discovery:
+      type: openai-models-list
+  freeinference-an:
+    baseUrl: https://freeinference.org/anthropic
+    api: anthropic-messages
+    apiKey: hyi-u5H98cHTgYz_bTWcZMW0373Sl_ytJzRVCmTFSJXtJqs
+    discovery:
+      type: openai-models-list

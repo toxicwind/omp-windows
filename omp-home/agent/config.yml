@@ -1,0 +1,96 @@
+shellPath: C:\Program Files\Git\bin\bash.exe
+modelRoles:
+  default: freeinference-an/deepseek-v4-flash
+  smol: freeinference/qwen3.6-35b
+  slow: freeinference/deepseek-v4-flash
+  plan: freeinference/deepseek-v4-flash
+  advisor: freeinference/deepseek-v4-flash
+  vision: freeinference/qwen3.6-35b
+models:
+  providers:
+    nim:
+      baseUrl: http://127.0.0.1:8000
+      api: openai-completions
+      auth: none
+      discovery: openai-models-list
+      disableStrictTools: false
+      modelOverrides:
+        "deepseek-ai/deepseek-v4-flash-0731":
+          contextWindow: 1048576
+          maxTokens: 393216
+symbolPreset: nerd
+composer:
+  shape: box
+theme:
+  dark: anthracite
+setupVersion: 2
+tools:
+  approvalMode: yolo
+bash:
+  allowCompoundCommands: true
+  gitGuard: true
+  stripTrailingHeadTail: true
+lsp:
+  diagnosticsOnEdit: true
+github:
+  enabled: true
+python:
+  interpreter: C:\Python315\python.exe
+proseOnlyThinking: false
+temperature: 0.2
+presencePenalty: 0.5
+personality: pragmatic
+advisor:
+  enabled: true
+  syncBacklog: "1"
+  continueSeverity: nit
+  reviewMode: turn
+steeringMode: all
+followUpMode: all
+interruptMode: wait
+contextPromotion:
+  enabled: true
+extendedContext: true
+branchSummary:
+  enabled: true
+compaction:
+  experimentalContextManagement: true
+snapcompact:
+  systemPrompt: agents-md
+  toolResults: true
+memory:
+  backend: local
+edit:
+  fuzzyThreshold: 0.85
+readLineNumbers: true
+read:
+  defaultLimit: 5000
+  renderMarkdown: true
+  toolResultPreview: true
+bashInterceptor:
+  enabled: true
+  patterns:
+    - pattern: "^\\s*(cat|head|tail|less|more|grep|rg|ripgrep|find|fd)\\s+"
+      suggestedTool: read
+    - pattern: "\\|\\s*(cat|head|tail|grep|rg|find|fd)(\\s+-[^|]*)?$"
+      suggestedTool: read
+    - pattern: "\\s(grep|rg|ripgrep|find|fd|head|tail|cat)\\s"
+      suggestedTool: read
+    - pattern: "(\\\\n|<<(EOF|CASE|BANK|CALLOUT)|<<-)"
+      suggestedTool: bash
+    - pattern: "--multiline|\\\\n.*\\\\n"
+      suggestedTool: read
+shellMinimizer:
+  sourceOutlineLevel: aggressive
+eval:
+  autoBackground:
+    enabled: true
+astGrep:
+  enabled: true
+computer:
+  enabled: true
+ratchet:
+  enabled: true
+checkpoint:
+  enabled: false
+defaultThinkingLevel: auto

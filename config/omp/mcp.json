@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "gatehouse": {
+      "type": "http",
+      "url": "https://estate.tailc9ac71.ts.net:25127/mcp",
+      "headers": {
+        "X-API-Key": "763b67284d\u2026REDACTED\u2026",
+        "Host": "localhost:25127"
+      }
+    },
+    "doorbell": {
+      "type": "http",
+      "url": "https://estate.tailc9ac71.ts.net:25127/mcp",
+      "headers": {
+        "Host": "localhost:25127",
+        "X-API-Key": "763b67284d\u2026REDACTED\u2026"
+      }
+    },
+    "ableton": {
+      "type": "stdio",
+      "command": "C:\\Users\\beebe\\bin\\ableton-mcp\\ableton-osc-mcp.exe",
+      "args": []
+    },
+    "desktop": {
+      "type": "stdio",
+      "command": "C:\\Python315\\python.exe",
+      "args": [
+        "C:\\Users\\beebe\\bin\\desktop-mcp-launch.py"
+      ],
+      "env": {
+        "DESKTOP_MCP_ENABLE_WINDOW": "1",
+        "DESKTOP_MCP_ENABLE_INPUT": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      }
+    }
+  }
+}

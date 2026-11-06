@@ -1,0 +1,25 @@
+Host pc awrawr-pc yote
+    HostName 100.72.199.93
+    User toxic
+    Port 22
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
+    AddressFamily inet
+
+# Tailscale primary: works even when off the LAN or when the LAN path drops
+Host pc-ts
+    HostName 100.72.199.93
+    User toxic
+    Port 22
+
+
+
+# estate — canonical sovereign host (kryptos, NIM, ranch)
+Host estate
+    HostName 100.72.199.93
+    User root
+    Port 22
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes

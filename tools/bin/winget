@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Shim: WindowsApps aliases are reparse points bash cannot exec directly.
+# Resolution to the real appx handler happens inside cmd/PowerShell.
+exec cmd //c "winget $*"

@@ -1,0 +1,25 @@
+# runtime/session state — never commit
+omp-home/*/
+!omp-home/agent/
+omp-home/agent/*.db
+omp-home/agent/*.db-*
+omp-home/agent/history.db*
+omp-home/agent/sessions/
+omp-home/agent/terminal-sessions/
+omp-home/agent/logs/
+omp-home/agent/cache/
+omp-home/agent/predict/
+omp-home/agent/blobs/
+omp-home/agent/predict/
+*.db
+*.db-wal
+*.db-shm
+sessions/
+browser-profiles/
+puppeteer/
+logs/
+cache/
+*.exe
+*.dll
+*.SerumPreset
+!estatessh.cmd
