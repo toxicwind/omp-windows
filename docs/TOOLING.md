@@ -12,7 +12,7 @@ PowerShell and git-bash. See [AUTOSHIMS](AUTOSHIMS.md) for the shim mechanics.
 | `hashline` | local secrets manager | `hashline --version` |
 | `uv` / `uvx` | Python package manager | `uv --version` |
 | `desktop-mcp` | Windows desktop control MCP (python + launcher) | via omp MCP, see [DESKTOP-MCP](DESKTOP-MCP.md) |
-| `ableton-osc-mcp` | Go Ableton MCP (104 tools) | via omp MCP, see [ABLETON](ABLETON.md) |
+| `ableton-osc-mcp` | Go Ableton MCP (104 tools) | via omp MCP, see [ableton-recon](https://github.com/toxicwind/ableton-recon) |
 
 ## Where the shims live
 

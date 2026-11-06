@@ -17,7 +17,7 @@ Follow the spine, not `find . -name '*.md'`.
 5. **[MCP.md](MCP.md)** — all MCP servers + transports.
    - **[GATEHOUSE-DOORBELL.md](GATEHOUSE-DOORBELL.md)** ← tailscale Host 403.
    - **[DESKTOP-MCP.md](DESKTOP-MCP.md)** ← banner suppression + gates.
-   - **[ABLETON.md](ABLETON.md)** ← AbletonOSC + Ableton MCP.
+   - **Ableton MCP** → [ableton-recon](https://github.com/toxicwind/ableton-recon) (not here).
 6. **[NIM-PROVIDER.md](NIM-PROVIDER.md)** ← nim → omp provider, real context.
 7. **[TOOL-BANS.md](TOOL-BANS.md)** ← head/tail/grep interceptor.
 8. **[HEADLESS.md](HEADLESS.md)** ← every command non-interactive.
@@ -39,7 +39,7 @@ GITBASH-BOOTSTRAP ──► TOOL-BANS (config.yml) ──► HEADLESS
 
 MCP ──► GATEHOUSE-DOORBELL (Host fix)
      └► DESKTOP-MCP (banner, launcher)
-     └► ABLETON (104 tools, control-surface step)
+     └► Ableton → ableton-recon (external repo, 104 tools)
 
 ESTATESSH ──► NIM-PROVIDER (kryptos/keys lived on estate)
 ```

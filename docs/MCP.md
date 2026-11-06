@@ -7,7 +7,7 @@ Everything wired into `~/.omp/agent/mcp.json` (keys redacted in
 |----------|-----------|---------|-----|
 | gatehouse | http → estate:25127 | estate MCP proxy (mcpproxy-go) | [GATEHOUSE-DOORBELL](GATEHOUSE-DOORBELL.md) |
 | doorbell  | http → estate:25127 | same upstream, via trusted Host | [GATEHOUSE-DOORBELL](GATEHOUSE-DOORBELL.md) |
-| ableton   | stdio (Go exe) | Ableton Live control, 104 tools | [ABLETON](ABLETON.md) |
+| ableton   | stdio (Go exe) | Ableton Live control, 104 tools | [ableton-recon](https://github.com/toxicwind/ableton-recon) (docs/ABLETON_MCP.md) |
 | desktop   | stdio (python launcher) | Windows desktop (mouse/key/window) | [DESKTOP-MCP](DESKTOP-MCP.md) |
 
 ## Registration shape

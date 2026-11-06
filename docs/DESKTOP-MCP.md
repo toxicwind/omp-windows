@@ -56,5 +56,6 @@ with a Node child + full initialize → tools/list).
 ## Usage note
 
 Can drive Live's Preferences → Link/Tempo/MIDI → Control Surface → AbletonOSC
-(select it + restart), i.e. the "one manual step" in `docs/ABLETON.md` becomes
+(select it + restart), i.e. the "one manual step" in
+[ableton-recon](https://github.com/toxicwind/ableton-recon) becomes
 automatable once you point the inputs at the right window coords.

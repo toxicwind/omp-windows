@@ -37,8 +37,7 @@ These docs capture the working seams.
    estate (awrawr-pc) + kryptos.
 4. [docs/DESKTOP-MCP.md](docs/DESKTOP-MCP.md) — the Windows desktop-control MCP,
    banner suppression, and gate-enabling.
-5. [docs/ABLETON.md](docs/ABLETON.md) — AbletonOSC + Ableton MCP (104 tools) +
-   the one manual step.
+5. Ableton (AbletonOSC + Ableton MCP) → [ableton-recon](https://github.com/toxicwind/ableton-recon).
 6. [docs/GATEHOUSE-DOORBELL.md](docs/GATEHOUSE-DOORBELL.md) — the tailscale
    Host-header 403 fix (Bun fetch CAN override Host, Node can't).
 7. [docs/NIM-PROVIDER.md](docs/NIM-PROVIDER.md) — nim-omnibus → omp provider,
