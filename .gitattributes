@@ -1,0 +1,4 @@
+# LF everywhere — silences autocrlf
+* text=auto eol=lf
+*.exe binary
+*.cmd text eol=crlf
