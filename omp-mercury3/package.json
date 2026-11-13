@@ -1,0 +1,12 @@
+{
+  "name": "omp-mercury3",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node setup.mjs"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}

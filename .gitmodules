@@ -1,0 +1,11 @@
+[submodule "ohmy-pi"]
+	path = ohmy-pi
+	url = https://github.com/can1357/oh-my-pi.git
+
+[submodule "engine"]
+	path = engine
+	url = https://github.com/YanwuZeng/omp.git
+
+[submodule "connector"]
+	path = connector
+	url = https://github.com/toxicwind/omp-windows-tau-connector.git
