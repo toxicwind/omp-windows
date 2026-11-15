@@ -23,3 +23,5 @@ cache/
 *.dll
 *.SerumPreset
 !estatessh.cmd
+
+node_modules/
