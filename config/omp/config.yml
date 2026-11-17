@@ -18,6 +18,8 @@ retry:
   modelFallback: true
   fallbackOn: any
   fallbackRevertPolicy: cooldown-expiry
+  unlimited_retry_on_429: true
+  rateLimitWalksChain: true
   fallbackChains:
     default:
       - custom-high/deepseek-v4-flash
