@@ -1,97 +1,66 @@
-shellPath: C:\Program Files\Git\bin\bash.exe
+shellPath: C:\Users\Snacky\AppData\Local\Microsoft\WindowsApps\pwsh.exe
 modelRoles:
-  default: inception/mercury-3
-  smol: freeinference/qwen3.6-35b
-  slow: freeinference/deepseek-v4-flash
-  plan: freeinference/deepseek-v4-flash
-  advisor: freeinference/deepseek-v4-flash
-  vision: freeinference/qwen3.6-35b
-models:
-  providers:
-    nim:
-      baseUrl: http://127.0.0.1:8000
-      api: openai-completions
-      auth: none
-      discovery: openai-models-list
-      disableStrictTools: false
-      modelOverrides:
-        "deepseek-ai/deepseek-v4-flash-0731":
-          contextWindow: 1048576
-          maxTokens: 393216
-    inception:
-      baseUrl: https://api.inceptionlabs.ai/v1
-      api: openai-completions
-      auth: apiKey
-      apiKey: INCEPTION_API_KEY
-      modelOverrides:
-        mercury-3:
-          contextWindow: 200000
-          maxTokens: 64000
+  smol: custom/nvidia/nemotron-3-ultra-550b-a55b
+  slow: custom/nvidia/nemotron-3-ultra-550b-a55b
+  plan: custom/nvidia/nemotron-3-ultra-550b-a55b
+  commit: custom/nvidia/nemotron-3-ultra-550b-a55b
+  vision: custom/nvidia/nemotron-3.5-super-vl-120b-a12b
+  task: custom/nvidia/nemotron-3-ultra-550b-a55b
+  advisor: custom/nvidia/nemotron-3-ultra-550b-a55b
+  tiny: custom/nvidia/nemotron-3.5-lightning-30b-a3b
+  default: custom/nvidia/nemotron-3.5-super-vl-120b-a12b:low
+retry:
+  enabled: true
+  maxRetries: 5
+  baseDelayMs: 500
+  maxDelayMs: 60000
+  modelFallback: true
+  fallbackOn: any
+  rateLimitWalksChain: true
+  fallbackRevertPolicy: cooldown-expiry
+  fallbackChains:
+    freeinference/deepseek-v4-flash:
+      - custom/nvidia/nemotron-3-ultra-550b-a55b
+    freeinference/qwen3.6-35b:
+      - custom/nvidia/nemotron-3-ultra-550b-a55b
+    custom/nvidia/nemotron-3-ultra-550b-a55b:
+      - freeinference/deepseek-v4-flash
+    custom/nvidia/nemotron-3.5-super-vl-120b-a12b:
+      - freeinference/deepseek-v4-flash
 symbolPreset: nerd
 composer:
-  shape: box
+  shape: band
+  tokenRate: true
 theme:
-  dark: anthracite
-setupVersion: 2
-tools:
-  approvalMode: yolo
-bash:
-  allowCompoundCommands: true
-  gitGuard: true
-  stripTrailingHeadTail: true
-lsp:
-  diagnosticsOnEdit: true
-github:
-  enabled: true
-python:
-  interpreter: C:\Python315\python.exe
+  dark: titanium
+update:
+  auto: true
+  channel: canary
+setupVersion: 3
+defaultThinkingLevel: low
 proseOnlyThinking: false
 temperature: 0.2
-presencePenalty: 0.5
-personality: pragmatic
-advisor:
-  enabled: true
-  syncBacklog: "1"
-  continueSeverity: nit
-  reviewMode: turn
+textVerbosity: low
+inlineToolDescriptors: auto
+personality: friendly
 steeringMode: all
 followUpMode: all
 interruptMode: wait
-contextPromotion:
-  enabled: true
-extendedContext: true
-branchSummary:
-  enabled: true
-compaction:
-  experimentalContextManagement: true
-snapcompact:
-  systemPrompt: agents-md
-  toolResults: true
+ttsr:
+  contextMode: keep
+  interruptMode: never
 memory:
   backend: local
-edit:
-  fuzzyThreshold: 0.85
-readLineNumbers: true
-read:
-  defaultLimit: 5000
-  renderMarkdown: true
-  toolResultPreview: true
+lsp:
+  lazy: true
 bashInterceptor:
   enabled: true
-  patterns:
-    - pattern: "^\\s*(cat|head|tail|less|more|grep|rg|ripgrep|find|fd)\\s+"
-      suggestedTool: read
-    - pattern: "\\|\\s*(cat|head|tail|grep|rg|find|fd)(\\s+-[^|]*)?$"
-      suggestedTool: read
-    - pattern: "\\s(grep|rg|ripgrep|find|fd|head|tail|cat)\\s"
-      suggestedTool: read
-    - pattern: "(\\\\n|<<(EOF|CASE|BANK|CALLOUT)|<<-)"
-      suggestedTool: bash
-    - pattern: "--multiline|\\\\n.*\\\\n"
-      suggestedTool: read
 shellMinimizer:
+  enabled: true
   sourceOutlineLevel: aggressive
 eval:
+  workpool:
+    freshAgents: true
   autoBackground:
     enabled: true
 astGrep:
@@ -100,6 +69,32 @@ computer:
   enabled: true
 ratchet:
   enabled: true
-checkpoint:
+github:
+  enabled: true
+grep:
+  contextBefore: 5
+  contextAfter: 10
+browser:
+  headless: false
   enabled: false
-defaultThinkingLevel: auto
+tools:
+  speculativeExecution:
+    enabled: true
+extensionRenderers:
+  assistantText: true
+  transcriptPresenters: true
+task:
+  enableLsp: true
+  autoParallel: "on"
+  steps: true
+  structured: true
+  enableEffort: true
+  perCallModel: "on"
+  maxConcurrency: 4
+provider:
+  appendOnlyContext: "on"
+providers:
+  maxInFlightRequests:
+    freeinference: 2
+    custom: 3
+    nvidia: 3
