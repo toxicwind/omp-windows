@@ -9,3 +9,6 @@
 [submodule "connector"]
 	path = connector
 	url = https://github.com/toxicwind/omp-windows-tau-connector.git
+[submodule "vendor/nvidia-docs"]
+	path = vendor/nvidia-docs
+	url = https://github.com/toxicwind/nvidia-docs.git
