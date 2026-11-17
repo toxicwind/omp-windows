@@ -16,7 +16,7 @@ retry:
   enabled: true
   maxRetries: 8
   modelFallback: true
-  fallbackOn: any
+  fallbackOn: timeout
   fallbackRevertPolicy: cooldown-expiry
   unlimited_retry_on_429: true
   rateLimitWalksChain: true
