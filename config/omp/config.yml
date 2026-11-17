@@ -1,100 +1,50 @@
-shellPath: C:\Users\Snacky\AppData\Local\Microsoft\WindowsApps\pwsh.exe
+shellPath: C:\Program Files\Git\bin\bash.exe
 modelRoles:
-  smol: custom/nvidia/nemotron-3-ultra-550b-a55b
-  slow: custom/nvidia/nemotron-3-ultra-550b-a55b
-  plan: custom/nvidia/nemotron-3-ultra-550b-a55b
-  commit: custom/nvidia/nemotron-3-ultra-550b-a55b
-  vision: custom/nvidia/nemotron-3.5-super-vl-120b-a12b
-  task: custom/nvidia/nemotron-3-ultra-550b-a55b
-  advisor: custom/nvidia/nemotron-3-ultra-550b-a55b
-  tiny: custom/nvidia/nemotron-3.5-lightning-30b-a3b
-  default: custom/nvidia/nemotron-3.5-super-vl-120b-a12b:low
+  default: custom-max/deepseek-v4-flash
+  slow: custom-nvidia/z-ai/glm-5.3-flash
+  plan: custom-max/deepseek-v4-flash
+  advisor: custom-nvidia/z-ai/glm-5.3-flash
+  smol: custom-fast/qwen3.6-35b
+  task: custom-medium/deepseek-v4-flash
+  commit: custom-fast/qwen3.6-35b
+  judge: custom-high/deepseek-v4-flash
+  fast: custom-fast/qwen3.6-35b
+  mu: custom-fast/qwen3.6-35b
+  vision: freeinference/meta/llama-3.2-11b-vision-instruct
+
 retry:
   enabled: true
-  maxRetries: 5
-  baseDelayMs: 500
-  maxDelayMs: 60000
+  maxRetries: 8
   modelFallback: true
   fallbackOn: any
-  rateLimitWalksChain: true
   fallbackRevertPolicy: cooldown-expiry
   fallbackChains:
-    freeinference/deepseek-v4-flash:
-      - custom/nvidia/nemotron-3-ultra-550b-a55b
-    freeinference/qwen3.6-35b:
-      - custom/nvidia/nemotron-3-ultra-550b-a55b
-    custom/nvidia/nemotron-3-ultra-550b-a55b:
-      - freeinference/deepseek-v4-flash
-    custom/nvidia/nemotron-3.5-super-vl-120b-a12b:
-      - freeinference/deepseek-v4-flash
-symbolPreset: nerd
+    default:
+      - custom-high/deepseek-v4-flash
+      - custom-nvidia/z-ai/glm-5.3-flash
+    slow:
+      - custom-max/deepseek-v4-flash
+      - custom-nvidia/z-ai/glm-5.3-flash
+
+defaultThinkingLevel: max
+thinkingBudgets:
+  minimal: 1024
+  low: 4096
+  medium: 16384
+  high: 32768
+  xhigh: 65536
+  max: 131072
+
+symbolPreset: unicode
 composer:
-  shape: band
+  shape: box
   tokenRate: true
 theme:
-  dark: titanium
+  dark: anthracite
 update:
   auto: true
-  channel: canary
 setupVersion: 3
-defaultThinkingLevel: low
-proseOnlyThinking: false
-temperature: 0.2
-textVerbosity: low
-inlineToolDescriptors: auto
-personality: friendly
-steeringMode: all
-followUpMode: all
-interruptMode: wait
-ttsr:
-  contextMode: keep
-  interruptMode: never
-memory:
-  backend: local
-lsp:
-  lazy: true
-bashInterceptor:
-  enabled: true
-shellMinimizer:
-  enabled: true
-  sourceOutlineLevel: aggressive
-eval:
-  workpool:
-    freshAgents: true
-  autoBackground:
-    enabled: true
-astGrep:
-  enabled: true
-computer:
-  enabled: true
-ratchet:
-  enabled: true
-github:
-  enabled: true
-grep:
-  contextBefore: 5
-  contextAfter: 10
-browser:
-  headless: false
-  enabled: false
 tools:
-  speculativeExecution:
-    enabled: true
-extensionRenderers:
-  assistantText: true
-  transcriptPresenters: true
-task:
-  enableLsp: true
-  autoParallel: "on"
-  steps: true
-  structured: true
-  enableEffort: true
-  perCallModel: "on"
-  maxConcurrency: 4
-provider:
-  appendOnlyContext: "on"
-providers:
-  maxInFlightRequests:
-    freeinference: 2
-    custom: 3
-    nvidia: 3
+  approvalMode: yolo
+title:
+  generator: fork

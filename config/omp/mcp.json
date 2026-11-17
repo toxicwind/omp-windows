@@ -1,129 +1,102 @@
 {
   "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
   "mcpServers": {
+    "ableton": {
+      "type": "stdio",
+      "command": "C:\\Users\\beebe\\bin\\ableton-mcp\\ableton-osc-mcp.exe",
+      "args": []
+    },
+    "blackbird": {
+      "type": "http",
+      "url": "http://127.0.0.1:25113/mcp",
+      "headers": {
+        "Accept": "application/json, text/event-stream"
+      }
+    },
+    "desktop-gui": {
+      "type": "stdio",
+      "command": "C:\\Python315\\python.exe",
+      "args": [
+        "C:\\Users\\beebe\\bin\\desktop-mcp-launch.py"
+      ],
+      "env": {
+        "DESKTOP_MCP_ENABLE_WINDOW": "1",
+        "DESKTOP_MCP_ENABLE_INPUT": "1",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
+      }
+    },
+    "ast-grep": {
+      "type": "stdio",
+      "command": "C:\\Users\\beebe\\.local\\bin\\uv.exe",
+      "args": [
+        "tool",
+        "run",
+        "--from",
+        "git+https://github.com/ast-grep/ast-grep-mcp",
+        "ast-grep-server"
+      ],
+      "env": {
+        "AST_GREP_PATH": "C:\\Users\\beebe\\AppData\\Local\\Microsoft\\WinGet\\Packages\\ast-grep.ast-grep_Microsoft.Winget.Source_8wekyb3d8bbwe\\ast-grep.exe"
+      }
+    },
+    "desktop-commander-windows": {
+      "type": "stdio",
+      "command": "C:\\ProgramData\\chocolatey\\bin\\bun.exe",
+      "args": [
+        "x",
+        "@wonderwhy-er/desktop-commander@latest"
+      ],
+      "env": {}
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "C:\\ProgramData\\chocolatey\\bin\\bun.exe",
+      "args": [
+        "x",
+        "chrome-devtools-mcp@latest"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "C:\\Users\\beebe\\.local\\bin\\playwright-mcp.exe",
+      "args": []
+    },
+    "bge-oracle": {
+      "type": "stdio",
+      "command": "C:\\ProgramData\\chocolatey\\bin\\bun.exe",
+      "args": [
+        "run",
+        "C:\\Users\\beebe\\tools\\bge-oracle\\bge\\mcp.ts"
+      ],
+      "env": {
+        "FREEINFERENCE_API_KEY": "hyi-u5H98cHTgYz_bTWcZMW0373Sl_ytJzRVCmTFSJXtJqs"
+      }
+    },
     "context7": {
-      "command": "npx",
+      "type": "stdio",
+      "command": "C:\\Program Files\\nodejs\\npx.cmd",
       "args": [
         "-y",
         "@upstash/context7-mcp"
+      ]
+    },
+    "kryptos": {
+      "type": "stdio",
+      "command": "C:\\ProgramData\\chocolatey\\bin\\bun.exe",
+      "args": [
+        "C:\\Users\\beebe\\AppData\\Local\\Temp\\wtf-dumps\\kryptos-mcp-server.ts"
+      ]
+    },
+    "fingerprint-focus": {
+      "type": "stdio",
+      "command": "C:\\Python315\\python.exe",
+      "args": [
+        "C:\\Users\\beebe\\bin\\fingerprint-mcp\\server.py"
       ],
       "env": {
-        "CONTEXT7_API_KEY": "CONTEXT7_API_KEY",
-        "DEFAULT_MINIMUM_TOKENS": "2000"
+        "FP_IDBS_DIR": "C:\\Users\\beebe\\.omp\\agent\\idbs",
+        "FASTMCP_SHOW_SERVER_BANNER": "false"
       }
-    },
-    "sequentialthinking": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ]
-    },
-    "duckduckgo": {
-      "command": "uvx",
-      "args": [
-        "duckduckgo-mcp-server"
-      ]
-    },
-    "fetch": {
-      "command": "uvx",
-      "args": [
-        "mcp-server-fetch"
-      ]
-    },
-    "treesitter": {
-      "type": "stdio",
-      "command": "uvx",
-      "args": [
-        "--isolated",
-        "--with",
-        "mcp<2",
-        "treesitter-mcp"
-      ],
-      "env": {
-        "PYTHONPATH": "OMP_CLEARED_PYTHONPATH"
-      }
-    },
-    "ast-mcp": {
-      "command": "uvx",
-      "args": [
-        "ast-mcp",
-        "serve"
-      ]
-    },
-    "vscode": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@vscode-mcp/vscode-mcp-server"
-      ]
-    },
-    "screenshot": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "screenshot-mcp"
-      ]
-    },
-    "deepwiki": {
-      "type": "http",
-      "url": "https://mcp.deepwiki.com/mcp"
-    },
-    "parallel-search": {
-      "type": "http",
-      "url": "https://search.parallel.ai/mcp"
-    },
-    "gitmcp": {
-      "type": "http",
-      "url": "https://gitmcp.io/docs"
-    },
-    "microsoft-learn": {
-      "type": "http",
-      "url": "https://learn.microsoft.com/api/mcp"
-    },
-    "aws-knowledge": {
-      "type": "http",
-      "url": "https://knowledge-mcp.global.api.aws/mcp"
-    },
-    "cloudflare-docs": {
-      "type": "http",
-      "url": "https://docs.mcp.cloudflare.com/mcp"
-    },
-    "huggingface": {
-      "type": "http",
-      "url": "https://huggingface.co/mcp"
-    },
-    "libgen": {
-      "type": "http",
-      "url": "https://mcp.jmrp.io/libgen"
-    },
-    "dexpaprika": {
-      "type": "http",
-      "url": "https://mcp.dexpaprika.com/streamable-http"
-    },
-    "ssid-ai": {
-      "type": "http",
-      "url": "https://ssid.ai/mcp/http"
-    },
-    "govgazette": {
-      "type": "http",
-      "url": "https://govgazette.com/mcp"
-    },
-    "journey": {
-      "type": "http",
-      "url": "https://www.journey.com/api/mcp"
-    },
-    "closeknit": {
-      "type": "http",
-      "url": "https://getcloseknit.com/mcp"
-    },
-    "browser-use": {
-      "type": "stdio",
-      "command": "C:\\Users\\Snacky\\browseruse-venv\\.venv\\Scripts\\browser-use.exe",
-      "args": [
-        "--cli-mcp"
-      ]
     }
-  },
-  "disabledServers": []
+  }
 }
