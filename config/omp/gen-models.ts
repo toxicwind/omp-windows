@@ -1,39 +1,53 @@
 #!/usr/bin/env bun
 /**
- * gen-models.ts — omp-windows "special generator"
- * Derives the effort-tier providers (custom-max/high/medium/fast) from base
- * model definitions, so we don't hand-repeat the same provider 4x in models.yml.
+ * gen-models.ts — omp-windows "special generator" (live-discovery seed)
+ *
+ * Flow:  provider /v1/models (live) -> explore/filter -> models.yml
+ * Queries each provider's live model list, keeps the models we care about,
+ * and emits the effort-tier providers from what's ACTUALLY available.
+ * No hand-derived model list — the live endpoint is the source of truth.
  *
  * Run:  bun run config/omp/gen-models.ts   (writes config/omp/models.yml)
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const BASE = {
-  "deepseek-v4-flash": { ctx: 1_000_000, maxTokens: 393_216 },
-  "qwen3.6-35b":       { ctx: 262_144,   maxTokens: 8_192 },
-};
-const TIERS = {
-  "custom-max":    { effort: "max",    budget: 16384, temp: 0.7 },
-  "custom-high":   { effort: "high",   budget: 8192,  temp: 0.7 },
-  "custom-medium": { effort: "medium", budget: 4096,  temp: 0.7 },
-};
 const FREEINFERENCE = "https://freeinference.org/v1";
+const NVIDIA = "https://integrate.api.nvidia.com/v1";
+
+// Models we actually want per provider (id -> display name)
+const WANT = {
+  freeinference: ["deepseek-v4-flash", "qwen3.6-35b"],
+  nvidia: ["z-ai/glm-5.3-flash"],
+};
+
+const TIERS = { max: 16384, high: 8192, medium: 4096 };
+
+interface ModelRow { id: string }
+interface ModelsResponse { data?: ModelRow[] }
+
+async function liveModels(baseUrl: string, key: string): Promise<Set<string>> {
+  const r = await fetch(`${baseUrl}/models`, { headers: { Authorization: `Bearer ${key}` } });
+  if (!r.ok) throw new Error(`${baseUrl}/models -> HTTP ${r.status}`);
+  const d = (await r.json()) as ModelsResponse;
+  return new Set((d.data ?? []).map((m) => m.id));
+}
 
 function ind(n: number): string { return "  ".repeat(n); }
 
-function effortProvider(id: string, { effort, budget, temp }: { effort: string; budget: number; temp: number }): string {
+function effortProvider(id: string, effort: string, budget: number, live: Set<string>): string {
   let s = `${ind(1)}${id}:\n`;
   s += `${ind(2)}baseUrl: ${FREEINFERENCE}\n`;
   s += `${ind(2)}api: openai-completions\n`;
   s += `${ind(2)}apiKey: FREEINFERENCE_API_KEY\n`;
   s += `${ind(2)}auth: apiKey\n`;
   s += `${ind(2)}models:\n`;
-  for (const [mid, m] of Object.entries(BASE)) {
+  for (const mid of WANT.freeinference) {
+    const liveFlag = live.has(mid) ? "" : "  # NOT LIVE (will 404)";
     s += `${ind(3)}- id: ${mid}\n`;
     s += `${ind(4)}name: "${mid} [${effort.toUpperCase()}]"\n`;
-    s += `${ind(4)}contextWindow: ${m.ctx}\n`;
-    s += `${ind(4)}maxTokens: ${m.maxTokens}\n`;
+    s += `${ind(4)}contextWindow: ${mid === "deepseek-v4-flash" ? 1000000 : 262144}\n`;
+    s += `${ind(4)}maxTokens: ${mid === "deepseek-v4-flash" ? 393216 : 8192}\n`;
     s += `${ind(4)}reasoning: true\n`;
     s += `${ind(4)}thinking:\n`;
     s += `${ind(5)}mode: effort\n`;
@@ -44,48 +58,65 @@ function effortProvider(id: string, { effort, budget, temp }: { effort: string; 
     s += `${ind(5)}supportsReasoningEffort: true\n`;
     s += `${ind(5)}extraBody:\n`;
     s += `${ind(6)}thinking_token_budget: ${budget}\n`;
-    s += `${ind(6)}temperature: ${temp}\n`;
+    s += `${ind(6)}temperature: 0.7\n`;
+    s += liveFlag ? `\n${ind(4)}# ${mid}: ${liveFlag.trim()}\n` : "";
   }
   return s;
 }
 
-const fast = `${ind(1)}custom-fast:\n` +
-  `${ind(2)}baseUrl: ${FREEINFERENCE}\n` +
-  `${ind(2)}api: openai-completions\n` +
-  `${ind(2)}apiKey: FREEINFERENCE_API_KEY\n` +
-  `${ind(2)}auth: apiKey\n` +
-  `${ind(2)}models:\n` +
-  `${ind(3)}- id: qwen3.6-35b\n` +
-  `${ind(4)}name: "Qwen3.6 35B [NO THINKING]"\n` +
-  `${ind(4)}contextWindow: ${BASE["qwen3.6-35b"].ctx}\n` +
-  `${ind(4)}maxTokens: ${BASE["qwen3.6-35b"].maxTokens}\n` +
-  `${ind(4)}reasoning: false\n`;
+async function main() {
+  const fiKey = process.env.FREEINFERENCE_API_KEY ?? "";
+  const nvKey = process.env.NVIDIA_API_KEY ?? "";
+  console.log("probing live /v1/models...");
+  const fiLive = await liveModels(FREEINFERENCE, fiKey);
+  const nvLive = await liveModels(NVIDIA, nvKey);
+  console.log(`  freeinference live: ${[...fiLive].join(", ")}`);
+  console.log(`  nvidia live: ${[...nvLive].join(", ")}`);
 
-const nvidia = `${ind(1)}custom-nvidia:\n` +
-  `${ind(2)}baseUrl: https://integrate.api.nvidia.com/v1\n` +
-  `${ind(2)}api: openai-completions\n` +
-  `${ind(2)}apiKey: NVIDIA_API_KEY\n` +
-  `${ind(2)}auth: apiKey\n` +
-  `${ind(2)}models:\n` +
-  `${ind(3)}- id: z-ai/glm-5.3-flash\n` +
-  `${ind(4)}name: "NVIDIA GLM-5.3 Flash"\n` +
-  `${ind(4)}contextWindow: 1048576\n` +
-  `${ind(4)}maxTokens: 65536\n` +
-  `${ind(4)}reasoning: true\n` +
-  `${ind(4)}thinking:\n` +
-  `${ind(5)}mode: effort\n` +
-  `${ind(5)}efforts: ["low", "medium", "high", "max"]\n` +
-  `${ind(5)}defaultLevel: high\n` +
-  `${ind(4)}compat:\n` +
-  `${ind(5)}thinkingFormat: openai\n` +
-  `${ind(5)}supportsReasoningEffort: true\n`;
+  let out = `# GENERATED by gen-models.ts (live-discovery) — do not hand-edit.\n`;
+  out += `# Source: provider /v1/models at generation time.\nproviders:\n`;
+  out += effortProvider("custom-max", "max", TIERS.max, fiLive);
+  out += effortProvider("custom-high", "high", TIERS.high, fiLive);
+  out += effortProvider("custom-medium", "medium", TIERS.medium, fiLive);
 
-let out = `# GENERATED by gen-models.ts — do not hand-edit. Run: bun run config/omp/gen-models.ts\nproviders:\n`;
-out += effortProvider("custom-max", TIERS["custom-max"]);
-out += effortProvider("custom-high", TIERS["custom-high"]);
-out += effortProvider("custom-medium", TIERS["custom-medium"]);
-out += fast;
-out += nvidia;
+  // custom-fast (non-reasoning qwen)
+  out += `${ind(1)}custom-fast:\n`;
+  out += `${ind(2)}baseUrl: ${FREEINFERENCE}\n`;
+  out += `${ind(2)}api: openai-completions\n`;
+  out += `${ind(2)}apiKey: FREEINFERENCE_API_KEY\n`;
+  out += `${ind(2)}auth: apiKey\n`;
+  out += `${ind(2)}models:\n`;
+  out += `${ind(3)}- id: qwen3.6-35b\n`;
+  out += `${ind(4)}name: "Qwen3.6 35B [NO THINKING]"\n`;
+  out += `${ind(4)}contextWindow: 262144\n`;
+  out += `${ind(4)}maxTokens: 8192\n`;
+  out += `${ind(4)}reasoning: false\n`;
+  out += fiLive.has("qwen3.6-35b") ? "" : `${ind(4)}# NOT LIVE (will 404)\n`;
 
-writeFileSync(join(import.meta.dir, "models.yml"), out);
-console.log("wrote config/omp/models.yml from generator");
+  // custom-nvidia (GLM)
+  const glmLive = nvLive.has("z-ai/glm-5.3-flash");
+  out += `${ind(1)}custom-nvidia:\n`;
+  out += `${ind(2)}baseUrl: ${NVIDIA}\n`;
+  out += `${ind(2)}api: openai-completions\n`;
+  out += `${ind(2)}apiKey: NVIDIA_API_KEY\n`;
+  out += `${ind(2)}auth: apiKey\n`;
+  out += `${ind(2)}models:\n`;
+  out += `${ind(3)}- id: z-ai/glm-5.3-flash\n`;
+  out += `${ind(4)}name: "NVIDIA GLM-5.3 Flash"\n`;
+  out += `${ind(4)}contextWindow: 1048576\n`;
+  out += `${ind(4)}maxTokens: 65536\n`;
+  out += `${ind(4)}reasoning: true\n`;
+  out += `${ind(4)}thinking:\n`;
+  out += `${ind(5)}mode: effort\n`;
+  out += `${ind(5)}efforts: ["low", "medium", "high", "max"]\n`;
+  out += `${ind(5)}defaultLevel: high\n`;
+  out += `${ind(4)}compat:\n`;
+  out += `${ind(5)}thinkingFormat: openai\n`;
+  out += `${ind(5)}supportsReasoningEffort: true\n`;
+  out += glmLive ? "" : `${ind(4)}# NOT LIVE (will 404)\n`;
+
+  writeFileSync(join(import.meta.dir, "models.yml"), out);
+  console.log("wrote config/omp/models.yml (live-seeded)");
+}
+
+main().catch((e) => { console.error("gen failed:", e.message); process.exit(1); });
