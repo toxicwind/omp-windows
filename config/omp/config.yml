@@ -9,7 +9,6 @@ modelRoles:
   commit: custom-fast/qwen3.6-35b
   judge: custom-high/deepseek-v4-flash
   fast: custom-fast/qwen3.6-35b
-  mu: custom-fast/qwen3.6-35b
   vision: freeinference/meta/llama-3.2-11b-vision-instruct
 
 retry:

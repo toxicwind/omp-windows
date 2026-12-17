@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# omp-dev — run omp from source (ohmy-pi submodule) in dev mode.
+# Hooks omp to the fork source so config/code changes take effect immediately.
+# Usage: omp-dev [args...]  (same args as omp)
+set -euo pipefail
+OMP_SRC="$HOME/omp-windows/ohmy-pi"
+if [ ! -d "$OMP_SRC/packages/coding-agent" ]; then
+  echo "omp-dev: ohmy-pi source not found at $OMP_SRC (run: git submodule update --init)" >&2
+  exit 1
+fi
+exec bun --cwd="$OMP_SRC/packages/coding-agent" "$OMP_SRC/packages/coding-agent/src/cli.ts" "$@"
